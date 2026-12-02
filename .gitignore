@@ -1,0 +1,21 @@
+# Large datasets
+data/raw/
+data/cleaned/
+handoff/
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Credentials
+.env
+
+# macOS
+.DS_Store
+
+# ML model files
+*.pkl
+*.joblib

@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: price_postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: priceproject
+      POSTGRES_DB: price_arbitrage
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mongodb:
+    image: mongo:7
+    container_name: price_mongodb
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  postgres_data:
+  mongo_data:
