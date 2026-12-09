@@ -24,4 +24,5 @@ class LabelsTest(unittest.TestCase):
         
         self.assertTrue(df.y_h1.isna().all())
 
-if __name__ == '__main__': unittest.main()
+if __name__ == '__main__':
+    unittest.main()

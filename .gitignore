@@ -1,21 +1,36 @@
 # Large datasets
 data/raw/
 data/cleaned/
+analysis/data/
 handoff/
 *.csv
+*.csv.gz
+*.parquet
 
 # Python
 __pycache__/
 *.pyc
+*.pyo
 .venv/
 venv/
 
+# Jupyter notebooks
+.ipynb_checkpoints/
+
 # Credentials
 .env
+.env.*
+!.env.example
 
 # macOS
 .DS_Store
 
-# ML model files
+# ML artifacts
 *.pkl
 *.joblib
+*.npy
+*.npz
+
+# Temporary files
+*.tmp
+*.log
