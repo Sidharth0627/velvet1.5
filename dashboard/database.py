@@ -3,7 +3,7 @@ import os
 from contextlib import contextmanager
 
 import psycopg
-from ml.backend_calcs import VelvetEngine
+from ml.backend_calcs import Engine
 
 
 @contextmanager
@@ -21,7 +21,7 @@ def engine_connection():
         settings["password"] = os.environ["PGPASSWORD"]
     with psycopg.connect(**settings) as conn:
         conn.read_only = True
-        yield VelvetEngine(conn)
+        yield Engine(conn)
 
 
 def prediction_dates():
