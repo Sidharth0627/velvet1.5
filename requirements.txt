@@ -1,0 +1,29 @@
+# Velvet — runtime and analysis dependencies
+# Python 3.13 was used during dashboard integration.
+# XGBoost is pinned to the trained Distributional model version.
+# Other versions are not locked; verify with the submitted notebooks.
+
+# Data processing
+numpy
+pandas
+scipy
+pyarrow
+
+# Database clients
+psycopg[binary]>=3,<4
+pymongo
+
+# Machine learning
+scikit-learn
+xgboost==2.1.4
+joblib
+
+# Dashboard
+streamlit>=1.49,<2
+plotly
+
+# EDA and notebooks
+matplotlib
+seaborn
+jupyterlab
+ipykernel
