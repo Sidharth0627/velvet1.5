@@ -1,13 +1,10 @@
 # Velvet — Price Arbitrage & Discount Prediction Engine
 
-CS 210 | Rutgers University | Fall 2026
-Kavin Suresh and Sidharth Banigandlapati
-
 Velvet combines historical Walmart and Olist pricing data, PostgreSQL,
 MongoDB and machine learning in a Streamlit dashboard. It supports Basic,
 Boosted and Distributional forecasts, price history, discount opportunities,
 cross-seller comparisons and session-only watchlists. Forecasts use
-historical Walmart data, not live prices; Olist is comparison-only.
+historical Walmart data, not live prices. Olist is comparison-only.
 
 ## Requirements
 
@@ -28,7 +25,7 @@ historical Walmart data, not live prices; Olist is comparison-only.
 | `predictions.csv` | On report doc | `handoff/` |
 | Demo video | On report doc | — |
 
-Follow the original dataset access and redistribution rules. M5 may require accepting Kaggle competition rules. If redistribution is not permitted, use the original sources and regenerate the processed files. Source code is submitted directly to CodeBench, so private GitHub access is not required.
+Follow the original dataset access and redistribution rules. M5 may require accepting Kaggle competition rules. If redistribution is not permitted, use the original sources and regenerate the processed files.
 
 ## 1. Install the project
 
@@ -95,7 +92,7 @@ Use `\dt` to list tables and `\q` to exit. The schema uses yearly price partitio
 ## 4. Install model artifacts
 
 Place `predictions.csv` in `handoff/`. Check the `predictions` table
-count first; run the import only if it is empty:
+count first. Run the import only if it is empty:
 
 ```bash
 docker exec -i price_postgres psql -U admin -d price_arbitrage -c "SELECT COUNT(*) FROM predictions;"
@@ -163,15 +160,3 @@ Press Ctrl+C to stop Streamlit, then run `docker compose stop` to stop the datab
 To resume, activate the environment, set the connection variables, run `docker compose up -d` and launch Streamlit again.
 
 Do not use `docker compose down -v` unless intentionally deleting database data.
-
-The CodeBench submission includes Python scripts, notebooks, SQL files, Docker configuration, requirements, report and external resource links.
-
-If CodeBench does not support Docker or Streamlit, download the source and use the local setup above. CodeBench compatibility and a clean installation have not been independently verified; check loader settings and notebook-specific dependencies if needed.
-
-## Contributions and AI use
-
-Kavin: ETL, database design, SQL features, benchmarking, dashboard
-and integration.
-
-Sidharth: EDA, feature validation, model training, evaluation
-and forecasting backend.
